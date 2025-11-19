@@ -1,0 +1,147 @@
+:root{
+  --accent:#4f46e5;
+  --muted:#6b7280;
+  --bg:#f3f8ff; /* from your latest bg */
+  --card:#ffffff;
+  --header:#005bbb; /* your header color */
+  --text:#0f172a;
+}
+
+/* Reset / box model */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+
+/* Body */
+body{
+  font-family: Inter, Arial, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.5;
+}
+
+/* Container */
+.container{
+  max-width:1100px;
+  margin:32px auto;
+  padding:20px;
+}
+
+/* Header */
+header{
+  background:var(--header);
+  padding:20px;
+  color:white;
+  text-align:left;
+  border-radius:10px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+
+/* Brand */
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+  width:48px;height:48px;border-radius:8px;
+  background:linear-gradient(135deg,#7c3aed,#4f46e5);
+  display:flex;align-items:center;justify-content:center;color:white;font-weight:700;
+}
+
+/* Header text (keeps your centered white header look when screen small) */
+.header-title{font-weight:800}
+.header-sub{font-size:12px;color:rgba(255,255,255,0.85)}
+
+/* Nav */
+nav a{
+  margin-left:14px;
+  text-decoration:none;
+  color:rgba(255,255,255,0.95);
+  font-weight:600;
+}
+nav a:hover{text-decoration:underline}
+
+/* Card / sections */
+.card{
+  background:var(--card);
+  border-radius:12px;
+  padding:18px;
+  box-shadow:0 6px 18px rgba(15,23,42,0.06);
+  margin-top:18px;
+}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:1fr;gap:20px;margin-top:12px}
+h1{font-size:28px;margin:0}
+p.lead{color:var(--muted);margin-top:8px}
+
+/* Grids */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.stat{padding:18px;border-radius:10px;background:linear-gradient(180deg,#fff,#fbfbff)}
+
+/* Two-column content blocks */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+/* Buttons */
+.btn{
+  background:var(--accent);
+  color:white;
+  padding:10px 14px;
+  border-radius:8px;
+  border:none;
+  cursor:pointer;
+  font-weight:700;
+}
+.btn:active{transform:translateY(1px)}
+
+/* Badge */
+.badge{display:inline-block;background:#eef2ff;color:#3730a3;padding:6px 10px;border-radius:999px;font-weight:700;font-size:12px}
+
+/* Resource list and highlights */
+.resource-list{display:flex;flex-direction:column;gap:10px}
+.resource{padding:12px;border-radius:8px;border:1px solid #eef2ff;background:linear-gradient(180deg,#fff,#fbfcff)}
+.highlight{background:linear-gradient(90deg,#eef2ff,#f3f0ff);padding:12px;border-radius:10px}
+
+/* Contact form styling (responsive friendly) */
+.contact-form input,
+.contact-form select,
+.contact-form textarea,
+.contact-form button{
+  display:block;
+  margin:10px 0;
+  padding:10px;
+  border-radius:8px;
+  border:1px solid #e6e6e6;
+  width:100%;
+  max-width:600px; /* prevents overly wide fields on large screens */
+  font-size:16px;
+}
+.contact-form button{
+  width:auto;
+  padding:10px 18px;
+  background:var(--header); /* matches header blue */
+  color:white;
+  border:none;
+  cursor:pointer;
+  border-radius:6px;
+}
+
+/* Footer */
+footer{margin-top:28px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+
+/* Small tweaks for white text on header when nav hidden */
+@media (max-width:640px){
+  nav a{display:none}
+  header{text-align:center;flex-direction:column;gap:8px}
+  .container{padding:12px}
+}
+
+/* Responsive grid changes */
+@media (max-width:900px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .two-col{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .grid{grid-template-columns:1fr}
+  h1{font-size:22px}
+} 
